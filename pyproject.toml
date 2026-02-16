@@ -1,0 +1,39 @@
+[project]
+name = "learning-claude"
+version = "0.1.0"
+description = "A REST API that generates fake user data for testing, with multi-locale support"
+readme = "README.md"
+authors = [
+    { name = "Lucas Amaral" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "faker>=40.4.0",
+    "fastapi>=0.129.0",
+    "uvicorn[standard]>=0.40.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.3,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.15.1",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/app/resources/constants.py" = ["E501"]

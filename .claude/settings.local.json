@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$HOME/.local/bin:$PATH\")",
+      "Bash(uv add:*)",
+      "Bash(uv sync:*)"
+    ]
+  }
+}
